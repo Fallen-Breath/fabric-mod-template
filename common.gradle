@@ -104,6 +104,11 @@ if (mcVersion >= 260000) {
 }
 JavaVersion MIXIN_COMPATIBILITY_LEVEL = JAVA_COMPATIBILITY
 
+// Forge 1.20.6 bundles Mixin 0.8.5, which does not recognize JAVA_21
+if (mod_brand == 'forge' && mcVersion == 12006) {
+	MIXIN_COMPATIBILITY_LEVEL = JavaVersion.VERSION_17
+}
+
 // FIXME: forge (at least 26.1.2-64.0.1) for mc26.1 does not recognize mixin compatibility level JAVA_25 yet
 if (MIXIN_COMPATIBILITY_LEVEL >= JavaVersion.VERSION_25) {
 	MIXIN_COMPATIBILITY_LEVEL = JavaVersion.VERSION_21

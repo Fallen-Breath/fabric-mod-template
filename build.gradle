@@ -33,7 +33,8 @@ preprocess {
 			versionParts = [versionParts[0], versionParts[1], "0"]
 		}
 		int versionId = Integer.parseInt(versionParts[0]) * 10000 + Integer.parseInt(versionParts[1]) * 100 + Integer.parseInt(versionParts[2])
-		all_nodes[version] = createNode(version, versionId, '')
+		boolean unobfuscated = versionId >= 26_00_00
+		all_nodes[version] = createNode(version, versionId, unobfuscated ? null : '')
 	}
 
 	Node prev_fabric_node = null

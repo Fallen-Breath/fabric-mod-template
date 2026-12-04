@@ -202,8 +202,11 @@ processResources {
 		def forgeLikeModProperties = modProperties + [
 				"minecraft_dependency": project.forge_minecraft_dependency,
 		]
-		inputs.properties(fabricModProperties)
-		inputs.properties(forgeLikeModProperties)
+		inputs.properties(modProperties)
+		inputs.properties([
+				fabricModProperties   : fabricModProperties,
+				forgeLikeModProperties: forgeLikeModProperties,
+		])
 
 		all_files.forEach { path, brand ->
 			filesMatching(path) {

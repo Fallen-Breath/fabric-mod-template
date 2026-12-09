@@ -35,6 +35,7 @@ preprocess {
 	def mc2601 = createNode('26.1.2', 26_01_02, null)
 	def mc2602 = createNode('26.2', 26_02_00, null)
 	def mc2603 = createNode('26.3', 26_03_00, null)
+	def mc2604 = createNode('26.4', 26_04_00, null)
 
 	mc115 .link(mc114 , null)
 	mc115 .link(mc116 , null)
@@ -55,6 +56,7 @@ preprocess {
 	mc12111.link(mc2601, null)
 	mc2601.link(mc2602, null)
 	mc2602.link(mc2603, null)
+	mc2603.link(mc2604, null)
 
 	// See https://github.com/Fallen-Breath/fabric-mod-template/blob/1d72d77a1c5ce0bf060c2501270298a12adab679/build.gradle#L55-L63
 	for (final def node in getNodes()) {
